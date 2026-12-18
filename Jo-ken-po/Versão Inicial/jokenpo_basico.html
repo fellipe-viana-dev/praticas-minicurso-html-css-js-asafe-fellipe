@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+   <link rel="stylesheet" href="css/style_basico.css">
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Jo-Ken-Po</title>
+</head>
+
+<body>
+   <div class="Jo-Ken-Po">
+      <div id="menu" class="screen">
+         <h1>JO-KEN-PO</h1>
+         <h2 id="title">Bem vindo!</h2>
+         <label for="matches-input" style="display: block">Quantas partidas deseja jogar?</label>
+         <input type="number" id="matches-input" min="1" value="3">
+         <button type="button" class="btn startgamebtn">Começar o Jogo</button>
+      </div>
+      <div id="game" class="screen hidden">
+         <div class="announcer">Selecione o que vc deseja jogar.</div>
+         <p class="matchnumber">Partida 0</p>
+         <p class="matchDraw">Empates: 0</p>
+         <p class="matchPlayer1Wins">Vitórias do Jogador: 0</p>
+         <p class="matchPlayer2Wins">Vitórias da CPU: 0</p>
+         <button type="button" data-index="0" class="btn jankenbtn"><img src="images/pedra.png"></button>
+         <button type="button" data-index="1" class="btn jankenbtn"><img src="images/papel.png"></button>
+         <button type="button" data-index="2" class="btn jankenbtn"><img src="images/tesoura.png"></button>
+         <button type="button" class="btn forfeitbtn">Desistir</button>
+      </div>
+   </div>
+
+   <script src="script/script_basico.js"></script>
+</body>
+
+</html>

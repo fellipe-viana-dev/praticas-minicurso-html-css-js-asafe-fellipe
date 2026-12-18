@@ -1,0 +1,230 @@
+/* --- RESET --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #333;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* --- CALCULADORA --- */
+.calculadora {
+  background-color: #141414;
+  width: 350px;
+  height: 480px;
+  padding: 15px;
+  position: relative;
+  border-radius: 12px;
+}
+
+.calculadora p {
+  color: #fff;
+  font-family: sans-serif;
+  font-size: 14px;
+  opacity: 0.6;
+  margin-bottom: 5px;
+}
+
+/* --- VISOR --- */
+.visor {
+
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  
+  height: 60px;
+  background-color: rgb(20, 65, 40);
+  border-radius: 6px;
+  margin-bottom: 15px;
+
+  /* Tenta carregar as fontes mais retas do sistema, caindo para monospace padrão */
+  /* Força o visual em bloco e quadradão */
+  font-family: "Consolas", "Courier New", Courier, Monaco, monospace;
+  font-size: 60px; /* Tamanho comum para o visor */
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+/* --- CONTAINER GERAL --- */
+.btnAllParent {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(5, 55px);
+  gap: 16px;
+
+  max-width: 320px;
+  margin: 20px auto 0;
+}
+
+/* --- LINHA SUPERIOR --- */
+.btnUpperRow {
+  grid-column: 1 / 5;
+  grid-row: 1;
+
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+/* --- BLOCO NUMÉRICO --- */
+.btnNumber {
+  grid-column: 1 / 4;
+  grid-row: 2 / 6;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 16px;
+}
+
+/* --- COLUNA DIREITA --- */
+.btnRightCol {
+  grid-column: 4;
+  grid-row: 2 / 6;
+
+  display: grid;
+  grid-template-rows: repeat(4, 1fr);
+  gap: 16px;
+}
+
+/* =================================
+   ENCAIXES INDIVIDUAIS DOS BOTÕES
+================================= */
+
+.keyWell {
+  background-color: rgb(3, 3, 3);
+
+  border: 2px solid rgb(20, 20, 20);
+  border-radius: 11px;
+
+  padding: 4px;
+
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+
+  /* Profundidade interna do encaixe */
+  box-shadow: inset 0 1px 3px #18181893;
+}
+
+/* Encaixe do botão vertical */
+.bigWell {
+  grid-row: span 2;
+}
+
+/* Encaixe do botão redondo */
+.circleWell {
+  border-radius: 50%;
+}
+
+/* =================================
+   BOTÕES
+================================= */
+
+.btn,
+.circlebtn,
+.btnBigVertical {
+  width: 100%;
+  height: 100%;
+
+  border: 2px solid #232323;
+  border-radius: 7px;
+
+  font-size: 18px;
+  font-weight: bold;
+
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: white;
+  background-color: #202020;
+
+  box-shadow: none;
+  outline: none;
+}
+
+/* --- BOTÕES VERMELHOS --- */
+.circlebtn,
+.btnBigVertical {
+  background-color: #c92323;
+  border: 2px solid #a51b1b;
+  color: white;
+}
+
+/* --- ON/OFF --- */
+.circlebtn {
+  border-radius: 50%;
+  font-size: 13px;
+}
+
+/* --- BOTÃO VERTICAL --- */
+.btnBigVertical {
+  border-radius: 7px;
+}
+
+/* =================================
+   INTERAÇÕES DOS BOTÕES
+================================= */
+
+/* Transição suave */
+.btn,
+.circlebtn,
+.btnBigVertical {
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.08s ease,
+    filter 0.15s ease;
+}
+
+/* --- HOVER: BOTÕES NORMAIS --- */
+.btn:hover {
+  background-color: #303030;
+  border-color: #454545;
+}
+
+/* --- HOVER: BOTÕES VERMELHOS --- */
+.circlebtn:hover,
+.btnBigVertical:hover {
+  background-color: #e02b2b;
+  border-color: #bd2020;
+}
+
+/* --- CLICK: BOTÕES NORMAIS --- */
+.btn:active {
+  transform: translateY(2px);
+  background-color: #171717;
+  border-color: #191919;
+}
+
+/* --- CLICK: BOTÕES VERMELHOS --- */
+.circlebtn:active,
+.btnBigVertical:active {
+  transform: translateY(2px);
+  background-color: #a91c1c;
+  border-color: #871515;
+}
+
+/* --- FOCO PELO TECLADO --- */
+.btn:focus-visible,
+.circlebtn:focus-visible,
+.btnBigVertical:focus-visible {
+  outline: 2px solid #666;
+  outline-offset: 2px;
+}
+
+/* Remove destaque de foco quando não necessário */
+.btn:focus:not(:focus-visible),
+.circlebtn:focus:not(:focus-visible),
+.btnBigVertical:focus:not(:focus-visible) {
+  outline: none;
+}

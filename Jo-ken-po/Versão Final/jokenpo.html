@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#18251d">
+  <title>JO-KEN-PO // LCD EDITION</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="script/script.js" defer></script>
+</head>
+
+<body>
+  <main class="cabinet">
+    <header class="cabinet-header">
+      <div class="brand">POCKET<span>_</span>ARCADE</div>
+      <div class="model">MODEL JP-03 <span>•</span> 198X</div>
+    </header>
+
+    <section class="screen-frame" aria-label="Tela do jogo">
+      <div class="screen">
+        <div class="screen-topline">
+          <span>LCD DISPLAY</span>
+          <span class="battery"><i></i><i></i><i></i><i></i></span>
+        </div>
+
+        <section id="menu-screen" class="view menu-view">
+          <p class="eyebrow">HANDHELD GAME SYSTEM / NO. 03</p>
+          <h1>JO-KEN-<br><span>PO!</span></h1>
+          <p class="intro">PEDRA, PAPEL E TESOURA</p>
+
+          <div class="menu-panel">
+            <label for="matches-input">NÚMERO DE PARTIDAS</label>
+            <div class="number-control">
+              <input id="matches-input" type="number" min="1" max="99" step="1" value="3" inputmode="numeric">
+              <span>RODADAS<br>MÁXIMAS</span>
+            </div>
+            <p class="microcopy">EMPATES NÃO CONSOMEM UMA RODADA.</p>
+          </div>
+
+          <button id="start-button" class="lcd-button primary-button" type="button">
+            <span>▶</span> INICIAR JOGO
+          </button>
+          <p id="menu-error" class="error-message" role="alert"></p>
+          <p class="screen-footer">INSERT COIN? NAH. JUST PLAY.</p>
+        </section>
+
+        <section id="game-screen" class="view game-view hidden" aria-live="polite">
+          <div class="game-heading">
+            <div>
+              <p class="eyebrow">MATCH IN PROGRESS</p>
+              <h2>ROUND <span id="round-number">01</span></h2>
+            </div>
+            <button id="quit-button" class="tiny-button" type="button">SAIR ×</button>
+          </div>
+
+          <div class="scoreboard">
+            <div class="score-cell">
+              <span class="score-label">PLAYER</span>
+              <strong id="player-score">0</strong>
+            </div>
+            <div class="score-divider">:</div>
+            <div class="score-cell">
+              <span class="score-label">CPU</span>
+              <strong id="cpu-score">0</strong>
+            </div>
+            <div class="draw-count">DRAW <b id="draw-score">0</b></div>
+          </div>
+
+          <div class="arena">
+            <div class="fighter">
+              <span class="fighter-label">YOU</span>
+              <div class="choice-display" id="player-display">
+                <span class="placeholder-mark">?</span>
+              </div>
+              <span id="player-choice-name" class="choice-name">---</span>
+            </div>
+            <div class="versus">VS</div>
+            <div class="fighter">
+              <span class="fighter-label">CPU</span>
+              <div class="choice-display" id="cpu-display">
+                <span class="placeholder-mark">?</span>
+              </div>
+              <span id="cpu-choice-name" class="choice-name">---</span>
+            </div>
+          </div>
+
+          <p id="announcer" class="announcer" role="status">ESCOLHA SUA JOGADA.</p>
+
+          <div class="choice-area">
+            <p class="choice-prompt">SELECT YOUR MOVE</p>
+            <div class="choice-buttons">
+              <button class="choice-button" type="button" data-index="0" aria-label="Escolher pedra">
+                <img src="images/pedra.png" alt="Pedra">
+                <span>ROCK</span>
+              </button>
+              <button class="choice-button" type="button" data-index="1" aria-label="Escolher papel">
+                <img src="images/papel.png" alt="Papel">
+                <span>PAPER</span>
+              </button>
+              <button class="choice-button" type="button" data-index="2" aria-label="Escolher tesoura">
+                <img src="images/tesoura.png" alt="Tesoura">
+                <span>SCISSORS</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="progress-area">
+            <div class="progress-copy">
+              <span>FIRST TO <b id="wins-needed">2</b> WINS</span>
+              <span id="round-progress">0 / 3</span>
+            </div>
+            <div class="progress-track">
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="result-screen" class="view result-view hidden">
+          <p class="eyebrow">SESSION COMPLETE</p>
+          <div class="result-stamp" aria-hidden="true">★</div>
+          <h2 id="result-title">YOU WIN!</h2>
+          <p id="result-subtitle" class="result-subtitle">FINAL SCORE</p>
+          <div class="final-score">
+            <div><span>PLAYER</span><strong id="final-player-score">0</strong></div>
+            <b>:</b>
+            <div><span>CPU</span><strong id="final-cpu-score">0</strong></div>
+          </div>
+          <p id="result-detail" class="result-detail"></p>
+          <button id="replay-button" class="lcd-button primary-button" type="button">
+            <span>↻</span> JOGAR NOVAMENTE
+          </button>
+          <button id="menu-button" class="lcd-button secondary-button" type="button">VOLTAR AO MENU</button>
+          <p class="screen-footer">THANKS FOR PLAYING.</p>
+        </section>
+      </div>
+    </section>
+
+    <div class="speaker-grille" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <footer class="cabinet-footer">
+      <span>© POCKET ARCADE</span>
+      <span>POWER <b class="power-led"></b></span>
+    </footer>
+  </main>
+</body>
+
+</html>
